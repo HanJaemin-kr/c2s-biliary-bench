@@ -1,0 +1,17 @@
+cancer_type,sample,tissue,cells,accuracy,strict_accuracy
+GBC,230723_blood,blood,6531,0.9922,0.9922
+GBC,230723_liver_metastasis,liver metastasis,3900,0.9651,0.961
+GBC,230723_lymph_node,lymph node,4917,0.9579,0.9528
+GBC,230723_primary_tumour,primary tumour,6716,0.9244,0.8871
+GBC,231260_blood,blood,5444,0.989,0.989
+GBC,231260_lymph_node,lymph node,3191,0.9464,0.9408
+GBC,231260_primary_tumour,primary tumour,5935,0.966,0.9621
+dCCA,230498_blood,blood,5282,0.9845,0.9845
+dCCA,230498_lymph_node,lymph node,4315,0.9724,0.9722
+dCCA,230498_primary_tumour,primary tumour,3156,0.962,0.9461
+iCCA,230093_blood,blood,5723,0.9883,0.9883
+iCCA,230093_peritoneal_metastasis,peritoneal metastasis,4305,0.8509,0.8479
+iCCA,230093_primary_tumour,primary tumour,4078,0.756,0.4782
+iCCA,357818_blood,blood,4955,0.9853,0.9853
+iCCA,357818_liver_metastasis,liver metastasis,3520,0.9548,0.9406
+iCCA,357818_primary_tumour,primary tumour,4636,0.9443,0.9241

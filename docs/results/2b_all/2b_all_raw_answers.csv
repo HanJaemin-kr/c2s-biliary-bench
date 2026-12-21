@@ -107,7 +107,7 @@ Malignant cell,kidney loop of Henle epithelial cell,epithelial/malignant,1
 Malignant cell,macrophage,myeloid cell,1
 Malignant cell,mucus secreting cell,epithelial/malignant,1
 Malignant cell,myeloid cell,myeloid cell,1
-Malignant cell,pancreatic acinar cell,other,1
+Malignant cell,pancreatic acinar cell,epithelial/malignant,1
 Malignant cell,pericyte,fibroblast/stromal,1
 Malignant cell,stromal cell of lamina propria of small intestine,fibroblast/stromal,1
 T cell,"CD4-positive, alpha-beta T cell",T/NK cell,950

@@ -287,3 +287,8 @@ def test_quality_filter_drops_empty_and_mitochondrial_cells():
     var.index = var["symbol"]
     adata = ad.AnnData(X=sparse.csr_matrix(X), var=var, obs=pd.DataFrame(index=["good", "few", "mito"]))
     assert list(reference.quality_filter(adata).obs_names) == ["good"]
+
+
+def test_pancreatic_and_tuft_answers_are_epithelial():
+    assert labels.coarse_from_prediction("pancreatic acinar cell") == labels.EPITHELIAL
+    assert labels.coarse_from_prediction("intestinal tuft cell") == labels.EPITHELIAL

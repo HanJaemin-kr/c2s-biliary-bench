@@ -109,7 +109,7 @@ Malignant cell,fallopian tube secretory epithelial cell,epithelial/malignant,1
 Malignant cell,foveolar cell of stomach,other,1
 Malignant cell,kidney urothelial cell,other,1
 Malignant cell,leukocyte,other,1
-Malignant cell,pancreatic acinar cell,other,1
+Malignant cell,pancreatic acinar cell,epithelial/malignant,1
 Malignant cell,transit amplifying cell,epithelial/malignant,1
 T cell,"CD4-positive, alpha-beta T cell",T/NK cell,1042
 T cell,CD4-positive helper T cell,T/NK cell,670

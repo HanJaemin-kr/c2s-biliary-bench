@@ -2,7 +2,7 @@
 
 | Group | Cells | Accuracy | Macro F1 | Strict accuracy | Strict macro F1 |
 |---|---:|---:|---:|---:|---:|
-| iCCA | 5,931 | 0.951 | 0.949 | 0.766 | 0.892 |
+| iCCA | 5,931 | 0.951 | 0.949 | 0.767 | 0.892 |
 | HCC | 3,821 | 0.951 | 0.952 | 0.921 | 0.943 |
 
 These are the aggregate results reported in the [original 2B commit](https://github.com/HanJaemin-kr/c2s-biliary-bench/commit/bbcbdb80ee4bfabababa4b2ae19cc6831395ba58). The per-cell predictions of that run are in this folder as [2b_all.csv](2b_all.csv) (they were missing at first because of a wrong ignore rule). Model revision: `5ddf28b8f1c81b7ab7a9be192924da82b6c5d512` of `vandijklab/C2S-Scale-Gemma-2-2B`. The scoring groups are coarse cell categories. The strict setting still scores within those same broad categories.

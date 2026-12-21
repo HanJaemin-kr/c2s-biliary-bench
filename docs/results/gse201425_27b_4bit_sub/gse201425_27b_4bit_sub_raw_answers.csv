@@ -1,0 +1,238 @@
+cell_type,answer,predicted_class,cells
+B/plasma cell,B cell,B/plasma cell,767
+B/plasma cell,plasma cell,B/plasma cell,290
+B/plasma cell,naive B cell,B/plasma cell,217
+B/plasma cell,memory B cell,B/plasma cell,87
+B/plasma cell,IgA plasma cell,B/plasma cell,66
+B/plasma cell,macrophage,myeloid cell,35
+B/plasma cell,"plasmacytoid dendritic cell, human",myeloid cell,22
+B/plasma cell,IgG plasma cell,B/plasma cell,21
+B/plasma cell,progenitor cell,epithelial/malignant,10
+B/plasma cell,epithelial cell,epithelial/malignant,6
+B/plasma cell,monocyte,myeloid cell,6
+B/plasma cell,"CD8-positive, alpha-beta memory T cell",T/NK cell,5
+B/plasma cell,plasmablast,B/plasma cell,5
+B/plasma cell,Langerhans cell,other,4
+B/plasma cell,plasmacytoid dendritic cell,myeloid cell,4
+B/plasma cell,T cell,T/NK cell,3
+B/plasma cell,animal cell,other,3
+B/plasma cell,dendritic cell,myeloid cell,3
+B/plasma cell,mature NK T cell,T/NK cell,3
+B/plasma cell,"effector CD8-positive, alpha-beta T cell",T/NK cell,2
+B/plasma cell,hematopoietic cell,other,2
+B/plasma cell,hematopoietic stem cell,other,2
+B/plasma cell,lymphocyte,T/NK cell,2
+B/plasma cell,myeloid cell,myeloid cell,2
+B/plasma cell,pancreatic acinar cell,epithelial/malignant,2
+B/plasma cell,regulatory T cell,T/NK cell,2
+B/plasma cell,"CD4-positive, alpha-beta memory T cell",T/NK cell,1
+B/plasma cell,class switched memory B cell,B/plasma cell,1
+B/plasma cell,early lymphoid progenitor,epithelial/malignant,1
+B/plasma cell,immature B cell,B/plasma cell,1
+B/plasma cell,mucosal invariant T cell,T/NK cell,1
+B/plasma cell,mucus secreting cell,epithelial/malignant,1
+B/plasma cell,myeloid leukocyte,myeloid cell,1
+B/plasma cell,"naive thymus-derived CD8-positive, alpha-beta T cell",T/NK cell,1
+B/plasma cell,professional antigen presenting cell,other,1
+T/NK cell,progenitor cell,epithelial/malignant,366
+T/NK cell,T cell,T/NK cell,281
+T/NK cell,mature NK T cell,T/NK cell,247
+T/NK cell,"CD4-positive, alpha-beta T cell",T/NK cell,144
+T/NK cell,regulatory T cell,T/NK cell,96
+T/NK cell,"CD8-positive, alpha-beta T cell",T/NK cell,91
+T/NK cell,"CD8-positive, alpha-beta cytotoxic T cell",T/NK cell,82
+T/NK cell,"CD8-positive, alpha-beta memory T cell",T/NK cell,70
+T/NK cell,natural killer cell,T/NK cell,43
+T/NK cell,"naive thymus-derived CD4-positive, alpha-beta T cell",T/NK cell,33
+T/NK cell,naive T cell,T/NK cell,28
+T/NK cell,"CD4-positive, alpha-beta memory T cell",T/NK cell,24
+T/NK cell,"naive thymus-derived CD8-positive, alpha-beta T cell",T/NK cell,21
+T/NK cell,CD4-positive helper T cell,T/NK cell,11
+T/NK cell,T-helper 17 cell,other,8
+T/NK cell,gamma-delta T cell,T/NK cell,7
+T/NK cell,"activated CD4-positive, alpha-beta T cell",T/NK cell,5
+T/NK cell,group 3 innate lymphoid cell,T/NK cell,5
+T/NK cell,macrophage,myeloid cell,4
+T/NK cell,B cell,B/plasma cell,3
+T/NK cell,"activated CD8-positive, alpha-beta T cell",T/NK cell,3
+T/NK cell,hematopoietic cell,other,3
+T/NK cell,mature T cell,T/NK cell,3
+T/NK cell,enterocyte,epithelial/malignant,2
+T/NK cell,memory B cell,B/plasma cell,2
+T/NK cell,monocyte,myeloid cell,2
+T/NK cell,mucosal invariant T cell,T/NK cell,2
+T/NK cell,native cell,other,2
+T/NK cell,"CD16-positive, CD56-dim natural killer cell, human",T/NK cell,1
+T/NK cell,animal cell,other,1
+T/NK cell,basophil,other,1
+T/NK cell,"central memory CD4-positive, alpha-beta T cell",T/NK cell,1
+T/NK cell,early T lineage precursor,other,1
+T/NK cell,early lymphoid progenitor,epithelial/malignant,1
+T/NK cell,"effector memory CD4-positive, alpha-beta T cell",T/NK cell,1
+T/NK cell,"effector memory CD8-positive, alpha-beta T cell",T/NK cell,1
+T/NK cell,endothelial cell of lymphatic vessel,endothelial cell,1
+T/NK cell,epithelial cell,epithelial/malignant,1
+T/NK cell,innate lymphoid cell,T/NK cell,1
+T/NK cell,memory T cell,T/NK cell,1
+endothelial cell,endothelial cell,endothelial cell,230
+endothelial cell,basal cell,epithelial/malignant,147
+endothelial cell,endothelial cell of lymphatic vessel,endothelial cell,76
+endothelial cell,vein endothelial cell,endothelial cell,38
+endothelial cell,endothelial cell of vascular tree,endothelial cell,35
+endothelial cell,endothelial cell of artery,endothelial cell,16
+endothelial cell,endothelial cell of hepatic sinusoid,endothelial cell,15
+endothelial cell,capillary endothelial cell,endothelial cell,5
+endothelial cell,epithelial cell,epithelial/malignant,4
+endothelial cell,macrophage,myeloid cell,4
+endothelial cell,lymphocyte,T/NK cell,3
+endothelial cell,endothelial cell of sinusoid,endothelial cell,2
+endothelial cell,epithelial cell of thymus,epithelial/malignant,2
+endothelial cell,fibroblast of breast,fibroblast/stromal,2
+endothelial cell,B cell,B/plasma cell,1
+endothelial cell,T cell,T/NK cell,1
+endothelial cell,endothelial cell of periportal hepatic sinusoid,endothelial cell,1
+endothelial cell,epithelial cell of lung,epithelial/malignant,1
+endothelial cell,follicular dendritic cell,myeloid cell,1
+endothelial cell,luminal epithelial cell of mammary gland,epithelial/malignant,1
+endothelial cell,medullary thymic epithelial cell,epithelial/malignant,1
+endothelial cell,"myeloid dendritic cell, human",myeloid cell,1
+endothelial cell,myofibroblast cell,fibroblast/stromal,1
+endothelial cell,naive T cell,T/NK cell,1
+endothelial cell,"naive thymus-derived CD8-positive, alpha-beta T cell",T/NK cell,1
+endothelial cell,native cell,other,1
+endothelial cell,pituitary gland cell,other,1
+endothelial cell,progenitor cell,epithelial/malignant,1
+endothelial cell,subcutaneous fat cell,other,1
+epithelial/malignant,epithelial cell,epithelial/malignant,177
+epithelial/malignant,epithelial cell of lung,epithelial/malignant,99
+epithelial/malignant,basal cell,epithelial/malignant,87
+epithelial/malignant,enterocyte,epithelial/malignant,70
+epithelial/malignant,epithelial cell of proximal tubule,epithelial/malignant,63
+epithelial/malignant,mesothelial cell of epicardium,other,56
+epithelial/malignant,medullary thymic epithelial cell,epithelial/malignant,47
+epithelial/malignant,pancreatic ductal cell,epithelial/malignant,46
+epithelial/malignant,enterocyte of epithelium of large intestine,epithelial/malignant,44
+epithelial/malignant,progenitor cell,epithelial/malignant,42
+epithelial/malignant,luminal epithelial cell of mammary gland,epithelial/malignant,41
+epithelial/malignant,fallopian tube secretory epithelial cell,epithelial/malignant,40
+epithelial/malignant,enterocyte of epithelium of small intestine,epithelial/malignant,36
+epithelial/malignant,macrophage,myeloid cell,32
+epithelial/malignant,epithelial cell of nephron,epithelial/malignant,21
+epithelial/malignant,pancreatic acinar cell,epithelial/malignant,15
+epithelial/malignant,kidney loop of Henle thick ascending limb epithelial cell,epithelial/malignant,14
+epithelial/malignant,B cell,B/plasma cell,13
+epithelial/malignant,cultured cell,other,13
+epithelial/malignant,ciliated epithelial cell,epithelial/malignant,12
+epithelial/malignant,goblet cell,epithelial/malignant,11
+epithelial/malignant,secretory cell,other,10
+epithelial/malignant,T cell,T/NK cell,9
+epithelial/malignant,enteroendocrine cell,epithelial/malignant,8
+epithelial/malignant,epithelial cell of liver,epithelial/malignant,8
+epithelial/malignant,fibroblast of breast,fibroblast/stromal,6
+epithelial/malignant,M cell of gut,other,5
+epithelial/malignant,cholangiocyte,epithelial/malignant,5
+epithelial/malignant,ciliated cell,other,5
+epithelial/malignant,fibroblast of lung,fibroblast/stromal,4
+epithelial/malignant,hepatocyte,epithelial/malignant,4
+epithelial/malignant,squamous epithelial cell,epithelial/malignant,4
+epithelial/malignant,"CD4-positive, alpha-beta T cell",T/NK cell,3
+epithelial/malignant,basal cell of epithelium of trachea,epithelial/malignant,3
+epithelial/malignant,fibroblast,fibroblast/stromal,3
+epithelial/malignant,glandular cell of esophagus,epithelial/malignant,3
+epithelial/malignant,kidney loop of Henle thin ascending limb epithelial cell,epithelial/malignant,3
+epithelial/malignant,mesothelial cell,other,3
+epithelial/malignant,acinar cell of salivary gland,epithelial/malignant,2
+epithelial/malignant,intestinal tuft cell,epithelial/malignant,2
+epithelial/malignant,kidney epithelial cell,epithelial/malignant,2
+epithelial/malignant,"CD8-positive, alpha-beta T cell",T/NK cell,1
+epithelial/malignant,IgA plasma cell,B/plasma cell,1
+epithelial/malignant,Langerhans cell,other,1
+epithelial/malignant,alveolar macrophage,myeloid cell,1
+epithelial/malignant,centrilobular region hepatocyte,epithelial/malignant,1
+epithelial/malignant,club cell,other,1
+epithelial/malignant,duct epithelial cell,epithelial/malignant,1
+epithelial/malignant,endothelial cell of lymphatic vessel,endothelial cell,1
+epithelial/malignant,enterocyte of colon,epithelial/malignant,1
+epithelial/malignant,epithelial cell of large intestine,epithelial/malignant,1
+epithelial/malignant,epithelial cell of sweat gland,epithelial/malignant,1
+epithelial/malignant,epithelial cell of thymus,epithelial/malignant,1
+epithelial/malignant,eukaryotic cell,other,1
+epithelial/malignant,intestinal crypt stem cell of large intestine,other,1
+epithelial/malignant,intestine goblet cell,epithelial/malignant,1
+epithelial/malignant,kidney connecting tubule epithelial cell,epithelial/malignant,1
+epithelial/malignant,kidney loop of Henle thin descending limb epithelial cell,epithelial/malignant,1
+epithelial/malignant,mesothelial cell of pleura,other,1
+epithelial/malignant,neoplastic cell,epithelial/malignant,1
+epithelial/malignant,periportal region hepatocyte,epithelial/malignant,1
+epithelial/malignant,transit amplifying cell of small intestine,epithelial/malignant,1
+fibroblast/stromal,fibroblast,fibroblast/stromal,303
+fibroblast/stromal,basal cell,epithelial/malignant,104
+fibroblast/stromal,vascular associated smooth muscle cell,fibroblast/stromal,53
+fibroblast/stromal,fibroblast of breast,fibroblast/stromal,36
+fibroblast/stromal,progenitor cell,epithelial/malignant,25
+fibroblast/stromal,mural cell,fibroblast/stromal,21
+fibroblast/stromal,myofibroblast cell,fibroblast/stromal,19
+fibroblast/stromal,stromal cell,fibroblast/stromal,17
+fibroblast/stromal,fibroblast of lung,fibroblast/stromal,13
+fibroblast/stromal,luminal epithelial cell of mammary gland,epithelial/malignant,13
+fibroblast/stromal,mesenchymal stem cell,fibroblast/stromal,10
+fibroblast/stromal,smooth muscle cell,fibroblast/stromal,9
+fibroblast/stromal,endothelial cell,endothelial cell,8
+fibroblast/stromal,fibroblast of cardiac tissue,fibroblast/stromal,6
+fibroblast/stromal,epithelial cell,epithelial/malignant,4
+fibroblast/stromal,follicular dendritic cell,myeloid cell,4
+fibroblast/stromal,kidney interstitial cell,other,3
+fibroblast/stromal,native cell,other,3
+fibroblast/stromal,natural killer cell,T/NK cell,3
+fibroblast/stromal,B cell,B/plasma cell,2
+fibroblast/stromal,Schwann cell,other,2
+fibroblast/stromal,T cell,T/NK cell,2
+fibroblast/stromal,epithelial cell of lung,epithelial/malignant,2
+fibroblast/stromal,macrophage,myeloid cell,2
+fibroblast/stromal,mature NK T cell,T/NK cell,2
+fibroblast/stromal,medullary thymic epithelial cell,epithelial/malignant,2
+fibroblast/stromal,mesenchymal cell,fibroblast/stromal,2
+fibroblast/stromal,pancreatic stellate cell,fibroblast/stromal,2
+fibroblast/stromal,pericyte,fibroblast/stromal,2
+fibroblast/stromal,endothelial cell of lymphatic vessel,endothelial cell,1
+fibroblast/stromal,fat cell,other,1
+fibroblast/stromal,fibroblast of connective tissue of nonglandular part of prostate,fibroblast/stromal,1
+fibroblast/stromal,leukocyte,other,1
+fibroblast/stromal,mesenchymal stem cell of adipose tissue,fibroblast/stromal,1
+fibroblast/stromal,neoplastic cell,epithelial/malignant,1
+fibroblast/stromal,neural cell,other,1
+fibroblast/stromal,precursor cell,other,1
+fibroblast/stromal,preosteoblast,other,1
+fibroblast/stromal,renal interstitial pericyte,fibroblast/stromal,1
+fibroblast/stromal,vascular leptomeningeal cell,other,1
+myeloid cell,macrophage,myeloid cell,520
+myeloid cell,monocyte,myeloid cell,446
+myeloid cell,progenitor cell,epithelial/malignant,242
+myeloid cell,myeloid cell,myeloid cell,110
+myeloid cell,dendritic cell,myeloid cell,57
+myeloid cell,Langerhans cell,other,40
+myeloid cell,classical monocyte,myeloid cell,31
+myeloid cell,professional antigen presenting cell,other,31
+myeloid cell,hematopoietic cell,other,19
+myeloid cell,neutrophil,myeloid cell,19
+myeloid cell,basal cell,epithelial/malignant,16
+myeloid cell,myeloid leukocyte,myeloid cell,15
+myeloid cell,alternatively activated macrophage,myeloid cell,12
+myeloid cell,B cell,B/plasma cell,9
+myeloid cell,"CD4-positive, alpha-beta T cell",T/NK cell,8
+myeloid cell,T cell,T/NK cell,3
+myeloid cell,mast cell,myeloid cell,3
+myeloid cell,non-classical monocyte,myeloid cell,3
+myeloid cell,basophil,other,2
+myeloid cell,fat cell,other,2
+myeloid cell,megakaryocyte,other,2
+myeloid cell,"dendritic cell, human",myeloid cell,1
+myeloid cell,fibroblast,fibroblast/stromal,1
+myeloid cell,granulocyte,myeloid cell,1
+myeloid cell,leukocyte,other,1
+myeloid cell,luminal epithelial cell of mammary gland,epithelial/malignant,1
+myeloid cell,mature NK T cell,T/NK cell,1
+myeloid cell,naive B cell,B/plasma cell,1
+myeloid cell,naive T cell,T/NK cell,1
+myeloid cell,platelet,other,1
+myeloid cell,subcutaneous fat cell,other,1

@@ -56,7 +56,7 @@ HPC-like,native cell,other,4
 HPC-like,kidney loop of Henle thin ascending limb epithelial cell,epithelial/malignant,3
 HPC-like,mature NK T cell,T/NK cell,3
 HPC-like,midzonal region hepatocyte,epithelial/malignant,3
-HPC-like,pancreatic acinar cell,other,3
+HPC-like,pancreatic acinar cell,epithelial/malignant,3
 HPC-like,stem cell,other,3
 HPC-like,endothelial cell of hepatic sinusoid,endothelial cell,2
 HPC-like,"CD4-positive, alpha-beta T cell",T/NK cell,1
@@ -96,11 +96,11 @@ Malignant cell,fibroblast,fibroblast/stromal,12
 Malignant cell,epithelial cell of alveolus of lung,epithelial/malignant,10
 Malignant cell,midzonal region hepatocyte,epithelial/malignant,10
 Malignant cell,glandular epithelial cell,epithelial/malignant,7
-Malignant cell,acinar cell of salivary gland,other,6
+Malignant cell,acinar cell of salivary gland,epithelial/malignant,6
 Malignant cell,mucus secreting cell,epithelial/malignant,6
 Malignant cell,ciliated epithelial cell,epithelial/malignant,5
 Malignant cell,macrophage,myeloid cell,4
-Malignant cell,acinar cell of pancreas,other,3
+Malignant cell,acinar cell of pancreas,epithelial/malignant,3
 Malignant cell,endothelial cell of lymphatic vessel,endothelial cell,3
 Malignant cell,enterocyte of epithelium of small intestine,epithelial/malignant,3
 Malignant cell,fetal cell,other,3

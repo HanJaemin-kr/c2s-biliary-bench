@@ -57,7 +57,7 @@ _RULES: list[tuple[str, str]] = [
         r"cancer|tumou?r|duct|progenitor|"
         # epithelial cell types of other organs; the 2B model gives these to
         # tumour cells (first seen in the 2026-12-21 run)
-        r"enterocyte|enteroendocrine|goblet|basal cell|glandular cell|pneumocyte|"
+        r"enterocyte|acinar|tuft cell|enteroendocrine|goblet|basal cell|glandular cell|pneumocyte|"
         r"mucus secreting|transit amplifying",
         EPITHELIAL,
     ),

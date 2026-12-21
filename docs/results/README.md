@@ -8,6 +8,7 @@
 | `<이름>_<암종류>_per_class.csv` | 분류별 정밀도, 재현율, F1, 세포 수 |
 | `<이름>_<암종류>_confusion.csv` | 혼동 행렬. 행이 정답, 열이 모델의 답 |
 | `<이름>_raw_answers.csv` | 정답 라벨별로 모델이 실제로 한 답과 그 횟수 |
+| `<이름>_by_sample.csv` | 검체(환자)별 정확도. `scripts/05_by_sample.py`가 만듭니다 |
 
 ## `<이름>.csv`의 열
 
@@ -35,5 +36,13 @@ python scripts/03_evaluate.py --predictions docs/results/2b_all/2b_all.csv
 | `2b_all` | C2S-Scale-Gemma-2-2B | 없음 (bfloat16) | 라벨 있는 전체 9,752개 | 200 | RTX 5090 | 5분 30초 | 2026-12-21 |
 | `2b_4bit_all` | C2S-Scale-Gemma-2-2B | 4비트 (NF4) | 라벨 있는 전체 9,752개 | 200 | RTX 5090 | 5분 40초 | 2026-12-21 |
 | `27b_4bit_all` | C2S-Scale-Gemma-2-27B | 4비트 (NF4) | 라벨 있는 전체 9,752개 | 200 | RTX 5090 | 약 50분 | 2026-12-21 |
+| `gse201425_2b_all` | C2S-Scale-Gemma-2-2B | 없음 (bfloat16) | GSE201425 기준 라벨 있는 전체 76,604개 | 200 | RTX 5090 | 43분 | 2026-12-21 |
+| `gse201425_27b_4bit_sub` | C2S-Scale-Gemma-2-27B | 4비트 (NF4) | GSE201425 검체마다 분류별 최대 100개, 7,151개 | 200 | RTX 5090 | 36분 | 2026-12-21 |
 
 모델 리비전은 2B가 `5ddf28b8f1c81b7ab7a9be192924da82b6c5d512`, 27B가 `44c2ff7dd5edc26daf9c3f4106e18e162a55676a`입니다. 세 실행 모두 `torch 2.11.0+cu128`, `transformers 5.27.1`, `bitsandbytes 0.51.0`, 무작위성 없는 생성(greedy), 최대 새 토큰 20개로 돌렸습니다. 2B는 배치 32, 27B는 배치 8입니다.
+
+## GSE201425
+
+`gse201425_*` 폴더의 `cell_type`은 논문 저자 라벨이 아니라 이 프로젝트가 마커 유전자로 만든 기준 라벨입니다. `cell_id`는 `GSM번호_바코드`이고, `patient`, `tissue`, `dataset` 열이 더 있습니다. 군집별 마커 점수표는 `gse201425_reference/gse201425_clusters.csv`, 분석은 [gse201425.md](gse201425.md)에 있습니다.
+
+2026-12-21에 채점 규칙에 "acinar", "tuft cell"을 상피로 추가하고 모든 폴더의 집계 CSV를 다시 만들었습니다.

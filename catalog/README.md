@@ -8,7 +8,7 @@ Find public datasets, specimen coverage, and annotation availability. Follow the
 |---|---|---|
 | [GSE125449](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125449) | 간내 담도암(iCCA) 환자 10명, 간세포암(HCC) 비교군 9명 / 19 liver tumor specimens | 저자 라벨 있음 / Author labels available · [다운로드 코드 / Loader](../scripts/01_download.py) |
 | [GSE138709](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE138709) | 간내 담도암(iCCA) 종양 샘플 5개, 인접 비종양 샘플 3개 / 5 tumor and 3 adjacent non-tumor specimens | 세포별 라벨 파일 위치 확인 필요 / Cell-level annotation file unverified |
-| [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425) | 간내 담도암(iCCA) 2명, 담낭암(GBC) 2명, 원위부 담도암(dCCA) 1명, 총 16개 검체 / 5 donors and 16 matched specimens in an immune-focused study | 세포별 라벨 파일 위치 확인 필요 / Cell-level annotation file unverified |
+| [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425) | 간내 담도암(iCCA) 2명, 담낭암(GBC) 2명, 원위부 담도암(dCCA) 1명, 총 16개 검체 / 5 donors and 16 matched specimens in an immune-focused study | GEO에 저자 라벨 없음. 이 프로젝트가 마커 기반 기준 라벨 생성 / No author labels on GEO; marker-based reference labels made by this project · [결과 / Results](../docs/results/gse201425.md) |
 
 - [데이터 목록 CSV / Dataset CSV](datasets.csv) — 환자 수와 검체 수는 따로 기록합니다. 빈 값은 미확인입니다. A blank field means unverified or unavailable in this catalog.
 - [원문 라벨과 Cell Ontology 연결표 / Source label and Cell Ontology mappings](cell-labels.csv) — 첫 데이터의 원문 라벨을 보존합니다. `pending` 항목은 출처 검토가 필요합니다. `mapped` indicates a term match for the author label. `not specified` records that the label does not itself establish malignancy.

@@ -1,0 +1,7 @@
+true,B/plasma cell,T/NK cell,endothelial cell,epithelial/malignant,fibroblast/stromal,myeloid cell,other
+B/plasma cell,647,9,0,10,0,28,6
+T/NK cell,3,525,0,166,0,1,5
+endothelial cell,1,5,187,40,3,4,0
+epithelial/malignant,5,8,0,447,1,18,24
+fibroblast/stromal,0,0,2,68,152,2,6
+myeloid cell,2,5,0,111,0,544,38

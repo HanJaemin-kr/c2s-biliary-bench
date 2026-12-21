@@ -12,11 +12,11 @@ An open benchmark of how well [C2S-Scale](https://huggingface.co/vandijklab/C2S-
 
 | Model | Cancer | Cells | Accuracy | Strict accuracy | Tumour cells named after their tissue of origin |
 |---|---|---:|---:|---:|---:|
-| 2B | iCCA | 5,931 | **0.951** | 0.766 | 5% (cholangiocyte) |
+| 2B | iCCA | 5,931 | **0.951** | 0.767 | 5% (cholangiocyte) |
 | 2B | HCC | 3,821 | **0.951** | 0.921 | 83% (hepatocyte) |
 | 2B, 4-bit | iCCA | 5,931 | 0.955 | 0.795 | 4% |
 | 2B, 4-bit | HCC | 3,821 | 0.951 | 0.924 | 82% |
-| 27B, 4-bit | iCCA | 5,931 | 0.857 | **0.852** | **28%** |
+| 27B, 4-bit | iCCA | 5,931 | 0.859 | **0.854** | **28%** |
 | 27B, 4-bit | HCC | 3,821 | 0.799 | 0.798 | 67% |
 
 iCCA = intrahepatic cholangiocarcinoma, HCC = hepatocellular carcinoma.
@@ -33,9 +33,30 @@ iCCA = intrahepatic cholangiocarcinoma, HCC = hepatocellular carcinoma.
 4. **But 27B in 4-bit makes more mistakes on non-tumour cells**: 37% of endothelial cells are called "basal cell" and 16% of T cells "progenitor cell", so its overall accuracy is lower than 2B's.
 5. **4-bit quantisation does not change the 2B scores** (97% of answers fall in the same coarse class). That does not clear quantisation for 27B: a full-precision 27B run needs more than 54 GB of GPU memory and has not been done.
 
+6. **It varies by patient.** Across eight iCCA patients, the share of tumour cells called "cholangiocyte" has a median of 3% for 2B (range 0–39%) and 45% for 27B (range 0–93%). For one patient both models give 0%. Per-patient tables are in `*_by_sample.csv` in each result folder.
+
+### A second dataset with gallbladder cancer (GSE201425)
+
+Five patients with advanced biliary tract cancer (two gallbladder cancer, two iCCA, one distal cholangiocarcinoma), 16 specimens. **GEO has no author labels for this dataset, so the reference labels were made by this project from marker genes.** Do not read these scores with the same weight as the table above.
+
+| Model | Cancer | Cells | Accuracy | Strict accuracy |
+|---|---|---:|---:|---:|
+| 2B | Gallbladder cancer | 36,634 | 0.964 | 0.954 |
+| 2B | Distal cholangiocarcinoma | 12,753 | 0.975 | 0.971 |
+| 2B | iCCA | 27,217 | 0.919 | 0.872 |
+| 27B, 4-bit (subsample) | Gallbladder cancer | 3,073 | 0.814 | 0.811 |
+| 27B, 4-bit (subsample) | Distal cholangiocarcinoma | 1,253 | 0.820 | 0.819 |
+| 27B, 4-bit (subsample) | iCCA | 2,825 | 0.772 | 0.761 |
+
+- The 2B model keeps its coarse-class accuracy on gallbladder cancer.
+- Neither model names the epithelial cells after the gallbladder or bile duct (under 1% of answers). Gallbladder cancer cells are mostly called intestinal epithelium ("enterocyte"); iCCA cells are often given kidney epithelial names.
+- The "cholangiocyte" answers that 27B gave on GSE125449 do not appear here.
+
+The full analysis and caveats are in [docs/results/gse201425.md](docs/results/gse201425.md) (Korean).
+
 ### Before you rely on this
 
-- One run per model, one dataset, one prompt.
+- One run per model and one prompt. Two datasets, and for one of them we made the reference labels ourselves.
 - The label-mapping rules were revised after reading the first 2B run, so the lenient 2B score may be optimistic.
 - The rules involve judgement calls (for example, "basal cell" counts as epithelial). They live in [labels.py](src/c2s_biliary/labels.py), and the raw answers are published so you can score them your own way.
 - We have not checked whether this dataset was part of the model's training data.
@@ -105,7 +126,7 @@ Measured on one RTX 5090 (32 GB) for all 9,752 cells:
 - The keyword rules are rough and must be re-checked for any new model or dataset.
 - Tumour cells and normal epithelial cells share one class, so "hepatocyte" counts as correct for an HCC tumour cell.
 - The reference labels were assigned per cluster by the original authors and are not perfect.
-- One dataset: 10x Genomics, ten iCCA patients. No gallbladder cancer or extrahepatic cholangiocarcinoma yet. A candidate with two gallbladder cancer patients is [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425), but GEO has no per-cell labels for it.
+- Few patients: author labels exist only for ten iCCA patients. Gallbladder cancer is two patients and distal cholangiocarcinoma one, with reference labels made by this project.
 
 ## Licence and credits
 
