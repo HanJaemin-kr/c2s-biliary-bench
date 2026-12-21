@@ -24,6 +24,7 @@ model = [
     "transformers>=4.45",
     "accelerate>=1.0",
     "sentencepiece",
+    "protobuf",  # transformers needs it to read the SentencePiece tokenizer file
     "bitsandbytes>=0.45",
 ]
 dev = ["pytest>=8"]
