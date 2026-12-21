@@ -195,3 +195,95 @@ def test_select_cells_is_repeatable_and_zero_keeps_everything():
     again = select_cells(_obs(), max_per_type=3, seed=1)
     assert list(first.index) == list(again.index)
     assert len(select_cells(_obs(), cancer_type="all", max_per_type=0)) == 14
+
+
+def test_select_cells_per_sample_keeps_every_sample():
+    obs = _obs()
+    obs["sample"] = ["a", "b"] * (len(obs) // 2)
+    picked = select_cells(obs, cancer_type="all", max_per_type=1, per_sample=True)
+    assert set(picked["sample"]) == {"a", "b"}
+    assert picked.groupby(["sample", "cell_type"], observed=True).size().max() == 1
+
+
+def test_coarse_class_names_are_valid_truth_labels():
+    for name in labels.COARSE_CLASSES:
+        assert labels.TRUTH_TO_COARSE[name] == name
+    assert labels.TRUTH_TO_COARSE["TAM"] == labels.MYELOID
+    assert "unassigned" not in labels.TRUTH_TO_COARSE
+
+
+def _write_fake_gse201425(directory):
+    from c2s_biliary import gse201425
+
+    genes_by_cells = sparse.coo_matrix(np.array([[1, 0, 4], [0, 2, 5]]))
+    for gsm, prefix, *_ in gse201425.SAMPLES:
+        base = directory / f"{gsm}_{prefix}_"
+        with gzip.open(f"{base}matrix.mtx.gz", "wb") as handle:
+            io.mmwrite(handle, genes_by_cells)
+        pd.DataFrame([["ENSG1", "G1", "Gene Expression"], ["ENSG2", "G2", "Gene Expression"]]).to_csv(
+            f"{base}features.tsv.gz", sep="\t", header=False, index=False
+        )
+        pd.DataFrame(["AAA-1", "CCC-1", "GGG-1"]).to_csv(
+            f"{base}barcodes.tsv.gz", sep="\t", header=False, index=False
+        )
+
+
+def test_gse201425_load_has_sixteen_samples_and_patient_metadata(tmp_path):
+    from c2s_biliary import gse201425
+
+    _write_fake_gse201425(tmp_path)
+    adata = gse201425.load(tmp_path)
+
+    assert adata.shape == (48, 2)
+    assert adata.obs["sample"].nunique() == 16
+    assert adata.obs.groupby("cancer_type")["patient"].nunique().to_dict() == {
+        "GBC": 2,
+        "dCCA": 1,
+        "iCCA": 2,
+    }
+    cell = adata.obs.loc["GSM6063524_GGG-1"]
+    assert (cell["cancer_type"], cell["tissue"], cell["patient"]) == ("GBC", "primary tumour", "230723")
+    assert adata["GSM6063524_GGG-1"].X.toarray().tolist() == [[4, 5]]
+    assert adata.var["symbol"].tolist() == ["G1", "G2"]
+
+
+def test_assign_clusters_needs_a_clear_winner():
+    from c2s_biliary import reference
+
+    names = [name for group in reference.SIGNATURES.values() for name in group]
+    rows = {
+        "clear T": {"T cell": 2.0},
+        "plasma": {"plasma cell": 1.5, "B cell": 0.1},
+        "tie": {"T cell": 1.0, "monocyte/macrophage": 0.9},
+        "weak": {"endothelial cell": 0.1},
+        "blood": {"red blood cell": 3.0},
+    }
+    table = pd.DataFrame(
+        [{"cells": 10, **{name: rows[key].get(name, -0.2) for name in names}} for key in rows],
+        index=list(rows),
+    )
+    assigned = reference.assign_clusters(table)["label"].to_dict()
+    assert assigned == {
+        "clear T": labels.T_NK,
+        "plasma": labels.B_CELL,
+        "tie": reference.UNASSIGNED,
+        "weak": reference.UNASSIGNED,
+        "blood": reference.NOT_SCORED,
+    }
+
+
+def test_quality_filter_drops_empty_and_mitochondrial_cells():
+    import anndata as ad
+
+    from c2s_biliary import reference
+
+    n_genes = 300
+    X = np.zeros((3, n_genes))
+    X[0, :250] = 1  # good cell
+    X[1, :50] = 1  # too few genes
+    X[2, :250] = 1
+    X[2, 299] = 500  # mostly mitochondrial
+    var = pd.DataFrame({"symbol": [f"G{i}" for i in range(n_genes - 1)] + ["MT-CO1"]})
+    var.index = var["symbol"]
+    adata = ad.AnnData(X=sparse.csr_matrix(X), var=var, obs=pd.DataFrame(index=["good", "few", "mito"]))
+    assert list(reference.quality_filter(adata).obs_names) == ["good"]

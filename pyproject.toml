@@ -27,6 +27,8 @@ model = [
     "protobuf",  # transformers needs it to read the SentencePiece tokenizer file
     "bitsandbytes>=0.45",
 ]
+# Needed only for marker-based reference labels (scripts/04_reference_labels.py).
+annotate = ["scanpy>=1.10", "igraph", "scikit-learn"]
 dev = ["pytest>=8"]
 
 [tool.setuptools.packages.find]

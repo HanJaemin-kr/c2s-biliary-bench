@@ -37,6 +37,10 @@ GSE125449_TO_COARSE = {
     "HPC-like": EPITHELIAL,
 }
 
+# Datasets labelled by this project (see reference.py) already use the coarse
+# class names, so they map to themselves.
+TRUTH_TO_COARSE = {**GSE125449_TO_COARSE, **{name: name for name in COARSE_CLASSES}}
+
 # Checked in order; the first match wins.
 _RULES: list[tuple[str, str]] = [
     (r"endotheli", ENDOTHELIAL),

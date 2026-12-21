@@ -18,7 +18,8 @@ from c2s_biliary.prompts import cell_type_prompt
 from c2s_biliary.select import select_cells
 from c2s_biliary.sentences import cell_sentences
 
-COLUMNS = ["cell_id", "sample", "cancer_type", "cell_type", "n_genes_used", "answer"]
+BASE_COLUMNS = ["cell_id", "sample", "cancer_type", "cell_type", "n_genes_used", "answer"]
+EXTRA_COLUMNS = ["patient", "tissue", "dataset"]  # written when the data has them
 
 
 def main() -> None:
@@ -27,7 +28,9 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("results/predictions.csv"))
     parser.add_argument("--model", default=c2s_model.MODEL_2B)
     parser.add_argument("--quantization", choices=["none", "8bit", "4bit"], default="none")
-    parser.add_argument("--cancer-type", choices=["iCCA", "HCC", "all"], default="iCCA")
+    parser.add_argument(
+        "--cancer-type", default="iCCA", help='a value of obs["cancer_type"], or "all"'
+    )
     parser.add_argument("--n-genes", type=int, default=200, help="genes per cell sentence")
     parser.add_argument(
         "--max-cells-per-type",
@@ -35,12 +38,22 @@ def main() -> None:
         default=200,
         help="random cells kept per cell type; 0 keeps every cell",
     )
+    parser.add_argument(
+        "--per-sample",
+        action="store_true",
+        help="apply --max-cells-per-type within each sample instead of overall",
+    )
     parser.add_argument("--batch-size", type=int, default=8)
     parser.add_argument("--seed", type=int, default=0)
     args = parser.parse_args()
 
     adata = ad.read_h5ad(args.data)
-    obs = select_cells(adata.obs, args.cancer_type, args.max_cells_per_type, args.seed)
+    obs = select_cells(
+        adata.obs, args.cancer_type, args.max_cells_per_type, args.seed, args.per_sample
+    )
+    if obs.empty:
+        raise SystemExit(f"no labelled cells for cancer type {args.cancer_type!r} in {args.data}")
+    extras = [column for column in EXTRA_COLUMNS if column in obs.columns]
 
     done: set[str] = set()
     if args.out.exists():
@@ -64,7 +77,7 @@ def main() -> None:
     with args.out.open("a", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         if new_file:
-            writer.writerow(COLUMNS)
+            writer.writerow(BASE_COLUMNS + extras)
         position = 0
         for answers in c2s_model.generate_answers(
             tokenizer, model, prompts, batch_size=args.batch_size
@@ -74,6 +87,7 @@ def main() -> None:
                 meta = obs.loc[cell_id]
                 writer.writerow(
                     [cell_id, meta["sample"], meta["cancer_type"], meta["cell_type"], len(genes), answer]
+                    + [meta[column] for column in extras]
                 )
                 position += 1
             handle.flush()

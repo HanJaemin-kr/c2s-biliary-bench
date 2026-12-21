@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 
 from c2s_biliary import metrics
-from c2s_biliary.labels import GSE125449_TO_COARSE, OTHER, coarse_from_prediction
+from c2s_biliary.labels import OTHER, TRUTH_TO_COARSE, coarse_from_prediction
 from c2s_biliary.prompts import clean_answer
 
 
@@ -19,7 +19,7 @@ def main() -> None:
 
     table = pd.read_csv(args.predictions, keep_default_na=False)
     table["answer"] = table["answer"].map(clean_answer)
-    table["true_class"] = table["cell_type"].map(GSE125449_TO_COARSE)
+    table["true_class"] = table["cell_type"].map(TRUTH_TO_COARSE)
     table["predicted_class"] = table["answer"].map(coarse_from_prediction)
     table["predicted_strict"] = table["answer"].map(lambda a: coarse_from_prediction(a, strict=True))
 
