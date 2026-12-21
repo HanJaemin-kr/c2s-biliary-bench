@@ -36,4 +36,4 @@ python scripts/03_evaluate.py --predictions docs/results/2b_all/2b_all.csv
 | `2b_4bit_all` | C2S-Scale-Gemma-2-2B | 4비트 (NF4) | 라벨 있는 전체 9,752개 | 200 | RTX 5090 | 5분 40초 | 2026-12-21 |
 | `27b_4bit_all` | C2S-Scale-Gemma-2-27B | 4비트 (NF4) | 라벨 있는 전체 9,752개 | 200 | RTX 5090 | 약 50분 | 2026-12-21 |
 
-세 실행 모두 `torch 2.11.0+cu128`, `transformers 5.27.1`, `bitsandbytes 0.51.0`, 무작위성 없는 생성(greedy), 최대 새 토큰 20개로 돌렸습니다. 2B는 배치 32, 27B는 배치 8입니다.
+모델 리비전은 2B가 `5ddf28b8f1c81b7ab7a9be192924da82b6c5d512`, 27B가 `44c2ff7dd5edc26daf9c3f4106e18e162a55676a`입니다. 세 실행 모두 `torch 2.11.0+cu128`, `transformers 5.27.1`, `bitsandbytes 0.51.0`, 무작위성 없는 생성(greedy), 최대 새 토큰 20개로 돌렸습니다. 2B는 배치 32, 27B는 배치 8입니다.

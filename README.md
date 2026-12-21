@@ -6,6 +6,18 @@
 
 > **연구용입니다.** 이 저장소의 코드와 결과는 진단이나 치료 결정에 쓸 수 없습니다.
 
+## 공개 데이터와 기여 / Public data and contributions
+
+담도암·담낭암 공개 단일세포 데이터를 찾고, 원본 라벨과 분석 사례를 확인하고, 빠진 정보나 재현 결과를 보탤 수 있습니다.
+
+Find public biliary tract cancer datasets, review source annotations, and contribute corrections or reproducible results.
+
+- [공개 데이터 목록 / Public dataset catalog](catalog/README.md)
+- [연구 조사·학습 노트](docs/research-notes.ko.md)
+- [분석 결과와 재실행 방법 / Results and rerun instructions](docs/results/README.md)
+- [데이터·라벨 제보 / Suggest a dataset or correction](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=dataset.yml)
+- [기여 방법 / Contributing](CONTRIBUTING.md)
+
 ## 결과 (2026-12-21)
 
 간암 환자 19명의 종양 세포 9,752개([GSE125449](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125449))에 대해, 논문 저자가 붙인 세포 종류 라벨을 정답으로 삼아 채점했습니다.
@@ -46,6 +58,7 @@
 | 같은 실험 다시 돌려 보기 | 아래 "실행 방법" | 2B는 배치 32에서 약 14GB |
 | 다른 설정 시험 | `--n-genes`, `--quantization`, `--model` 인자 | 모델에 따라 |
 | 다른 암, 다른 데이터셋에 적용 | [CONTRIBUTING.md](CONTRIBUTING.md)의 "데이터셋 추가하기" | 모델에 따라 |
+| 쓸 수 있는 공개 데이터 찾기 | [공개 데이터 목록](catalog/README.md), [연구 노트](docs/research-notes.ko.md) | 필요 없음 |
 | 세포 문장 변환만 가져다 쓰기 | `c2s_biliary.sentences.cell_sentences(X, 유전자이름, n_genes)` | 필요 없음 |
 
 풀어 볼 만한 질문들:
@@ -135,7 +148,7 @@ Linux에서는 `bash scripts/run_quick.sh` 한 줄로 받기·실행·채점을 
 - [ ] 27B를 원본 정밀도 또는 8비트로 실행 (큰 GPU 필요)
 - [ ] 세포 문장 길이(100 / 500 / 1000개)에 따른 변화
 - [ ] 다른 담도암 데이터셋 추가 (예: GSE138709)
-- [ ] 담낭암 추가. 후보는 [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425)(담도계암 환자 5명 중 담낭암 2명, 면역세포 위주)인데, GEO에 세포별 라벨이 없어서 마커 유전자로 정답을 직접 만들어야 합니다
+- [ ] 담낭암 추가. 후보는 [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425)(담도계암 환자 5명 중 담낭암 2명, 면역세포 위주)입니다. 세포별 라벨 파일의 위치와 출처를 먼저 확인해야 하고, 없으면 마커 유전자로 정답을 직접 만들어야 합니다
 - [ ] 담도암 데이터로 LoRA 미세조정 후 다시 측정
 
 같이 하실 분은 [CONTRIBUTING.md](CONTRIBUTING.md)를 봐 주세요.

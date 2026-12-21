@@ -1,8 +1,28 @@
-# 기여 안내
+# 기여하기 / Contributing
 
-이 저장소는 "C2S-Scale 같은 단일세포 언어 모델이 담도계암에서 얼마나 믿을 만한가"를 누구나 다시 돌려 볼 수 있는 숫자로 쌓는 곳입니다. 코드 한 줄, 실행 결과 하나, 틀린 점 지적 하나 모두 환영합니다.
+담도암·담낭암 연구에 쓸 수 있는 공개 데이터 출처, 메타데이터 수정, 분석 재현 결과를 받습니다. 한국어와 영어 모두 환영합니다.
 
-*English speakers: issues and pull requests in English are welcome. See [README.en.md](README.en.md).*
+We welcome public dataset references, metadata corrections, and reproducible analyses for biliary tract cancers. Korean and English are both welcome.
+
+| 기여 / Contribution | 처음에 필요한 것 / What to submit |
+|---|---|
+| 데이터 추가·정정 / Dataset or correction | [제보 양식 / Dataset form](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=dataset.yml)에 GEO 등 공개 링크와 발견한 내용 한 줄 / A public link plus one sentence |
+| 라벨 검토 / Label review | 같은 양식에 데이터 ID, 원문 라벨, 제안한 용어 ID와 근거 링크 / Accession, source label, proposed term ID, evidence link |
+| 분석 재현 / Reproduction | [재현 양식 / Reproduction form](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=reproduction.yml)에 비교한 데이터와 실행 방법 또는 결과 링크 / Dataset plus commands or a public result link |
+
+## 반영 기준 / Review criteria
+
+1. 원본 연구와 저장소 링크를 확인하고, 표에 있는 암종·환자·샘플 수의 근거를 대조합니다. / Check the primary study and archive for disease types and cohort counts.
+2. 세포별 라벨의 파일 위치가 확인되면 파일명과 출처를 기록합니다. 라벨을 매핑할 때는 원문과 근거를 보존합니다. / Record the annotation filename and source when verified. Preserve source labels and evidence for mappings.
+3. 합의된 수정이나 재현 결과는 관련 이슈·PR 링크와 함께 반영합니다. 직접 PR을 열 경우 [카탈로그](catalog/README.md)의 표와 CSV를 함께 갱신해 주세요. / Link the issue or PR when integrating reviewed contributions. If submitting a PR, update the human-readable catalog and its CSV together.
+
+공개 데이터 메타데이터와 공개 연구 결과만 제출해 주세요. 진료기록, 환자 식별정보, 비공개 환자별 파일은 공개 이슈나 PR에 올리지 마세요. 접근 제한 자료는 공개 설명이나 원본 저장소의 신청 페이지를 링크해 주세요.
+
+Submit only public dataset metadata or research outputs that can be shared publicly. Exclude medical records, identifiers, and private patient-level files. For controlled-access studies, link the public record or original access page.
+
+# 코드와 실행 결과로 기여하기 / Contributing code and runs
+
+아래는 코드를 고치거나 모델을 직접 돌려 결과를 올리는 분을 위한 안내입니다. English speakers: see [README.en.md](README.en.md); issues and pull requests in English are welcome.
 
 ## 생물학을 몰라도 할 수 있는 일
 
@@ -49,12 +69,13 @@ pytest
 1. `scripts/02_predict.py`를 원하는 설정으로 돌립니다. `--out results/<이름>.csv`로 파일 이름을 정하세요.
 2. `scripts/03_evaluate.py --predictions results/<이름>.csv`로 채점합니다.
 3. 나온 CSV들을 `docs/results/<이름>/` 폴더에 넣습니다. 파일 형식은 [docs/results/README.md](docs/results/README.md)에 있습니다.
-4. 풀 리퀘스트 본문에 아래를 적어 주세요.
+4. 풀 리퀘스트 본문이나 [재현 양식](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=reproduction.yml)에 아래를 적어 주세요.
    - 모델 이름과 양자화 방식
    - `02_predict.py`에 준 인자 전체
    - GPU, 걸린 시간
    - `torch`, `transformers` 버전
    - 이 저장소의 커밋 해시
+   - 모델 리비전 (Hugging Face 캐시의 `snapshots` 폴더 이름)
 
 같은 설정의 결과가 이미 있어도 괜찮습니다. 다시 돌려서 같은 숫자가 나오는지 확인하는 것도 기여입니다.
 
@@ -84,6 +105,7 @@ pytest
 지켜야 할 것:
 
 - 데이터 파일은 저장소에 넣지 않습니다. 공개 저장소에서 받는 코드만 넣습니다.
+- [카탈로그](catalog/README.md)의 표와 CSV에 그 데이터셋을 함께 올립니다.
 - 접근 신청이 필요한 데이터, 환자를 식별할 수 있는 데이터는 다루지 않습니다.
 - 정답 라벨의 출처를 README에 적습니다. 논문 저자가 붙인 것인지, 직접 붙인 것인지가 결과 해석에 중요합니다.
 - 로더에는 작은 가짜 파일로 도는 테스트를 붙입니다 (`test_geo_load_aligns_labels_and_orientation` 참고).

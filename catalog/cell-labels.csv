@@ -1,0 +1,9 @@
+accession,source_label,cell_type_ontology_id,mapping_status,author_malignancy_annotation,ontology_source_url,note
+GSE125449,T cell,CL:0000084,mapped,not specified,https://amigo.geneontology.org/amigo/term/CL%3A0000084,Retain the original T cell label. The benchmark's T/NK category is a separate scoring category.
+GSE125449,B cell,CL:0000236,mapped,not specified,https://amigo.geneontology.org/amigo/term/CL%3A0000236,Retain the original B cell label. The benchmark's B/plasma category is a separate scoring category.
+GSE125449,TAM,,pending,not specified,,Review the author methods and appropriate term specificity.
+GSE125449,CAF,,pending,not specified,,Review the author methods and appropriate term specificity.
+GSE125449,TEC,,pending,not specified,,Review the author methods and appropriate term specificity.
+GSE125449,Malignant cell,,pending,malignant according to source label,,The author label records malignancy. Cell lineage is not asserted here.
+GSE125449,HPC-like,,pending,not specified,,Retain the author label. Review lineage mapping and its evidence.
+GSE125449,unclassified,,unclassified,not specified,,Preserve the original label with no ontology assignment.

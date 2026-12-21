@@ -2,7 +2,7 @@
 
 An open benchmark of how well [C2S-Scale](https://huggingface.co/vandijklab/C2S-Scale-Gemma-2-27B) (Cell2Sentence, built on Gemma 2) names cell types in biliary tract cancer single-cell RNA-seq data. The code, the model's answer for every cell, and the scores are all public.
 
-[한국어 README](README.md) (full version) · [Contributing](CONTRIBUTING.md) · [Result file format](docs/results/README.md)
+[한국어 README](README.md) (full version) · [Public dataset catalog](catalog/README.md) · [Contributing](CONTRIBUTING.md) · [Result file format](docs/results/README.md)
 
 > **Research use only.** Nothing here may be used for diagnosis or treatment decisions.
 
