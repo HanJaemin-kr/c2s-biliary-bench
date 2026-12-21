@@ -1,6 +1,6 @@
 # data and model outputs are reproducible from the scripts; never commit them
-data/
-results/
+/data/
+/results/
 *.h5ad
 
 # python
