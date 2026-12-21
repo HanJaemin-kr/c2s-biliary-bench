@@ -13,6 +13,7 @@
 Find public biliary tract cancer datasets, review source annotations, and contribute corrections or reproducible results.
 
 - [공개 데이터 목록 / Public dataset catalog](catalog/README.md)
+- [연구 조사·학습 노트](docs/research-notes.ko.md)
 - [분석 예제 / Reproducible analysis example](docs/results/2b_all/README.md)
 - [데이터·라벨 제보 / Suggest a dataset or correction](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=dataset.yml)
 - [기여 방법 / Contributing](CONTRIBUTING.md)
