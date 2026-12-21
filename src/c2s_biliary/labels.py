@@ -40,20 +40,36 @@ GSE125449_TO_COARSE = {
 # Checked in order; the first match wins.
 _RULES: list[tuple[str, str]] = [
     (r"endotheli", ENDOTHELIAL),
-    (r"dendritic|macrophage|monocyte|kupffer|myeloid|neutrophil|granulocyte|mast cell", MYELOID),
+    (
+        r"dendritic|macrophage|monocyte|kupffer|myeloid|neutrophil|granulocyte|mast cell|"
+        r"phagocyte|microglia",
+        MYELOID,
+    ),
     (r"\bb[ -]cell|plasma cell|plasmablast", B_CELL),
     (r"\bt[ -]cell|natural killer|\bnk\b|lymphocyte|thymocyte|innate lymphoid", T_NK),
-    (r"fibroblast|stellate|pericyte|smooth muscle|mesenchym|stromal", STROMAL),
+    (r"fibroblast|stellate|pericyte|mural cell|smooth muscle|mesenchym|stromal", STROMAL),
     (
         r"hepatocyte|hepatoblast|cholangiocyte|epitheli|malignant|neoplastic|"
-        r"cancer|tumou?r|duct|progenitor",
+        r"cancer|tumou?r|duct|progenitor|"
+        # epithelial cell types of other organs; the 2B model gives these to
+        # tumour cells (first seen in the 2026-12-21 run)
+        r"enterocyte|enteroendocrine|goblet|basal cell|glandular cell|pneumocyte|"
+        r"mucus secreting|transit amplifying",
         EPITHELIAL,
     ),
 ]
 
 
-def coarse_from_prediction(answer: str) -> str:
-    text = answer.lower()
+# Answers that name no lineage. The lenient score credits "progenitor cell" as
+# epithelial (the dataset has an "HPC-like", hepatic progenitor like, label);
+# the strict score does not.
+_NO_LINEAGE = r"^(progenitor|stem|precursor) cell$"
+
+
+def coarse_from_prediction(answer: str, strict: bool = False) -> str:
+    text = answer.lower().strip()
+    if strict and re.search(_NO_LINEAGE, text):
+        return OTHER
     for pattern, label in _RULES:
         if re.search(pattern, text):
             return label

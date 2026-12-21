@@ -56,11 +56,19 @@ def generate_answers(
     """Yield the cleaned answers of one batch at a time (greedy decoding)."""
     import torch
 
+    # Stop at the model's own end-of-answer token as well as the usual one.
+    stop_ids = [tokenizer.eos_token_id]
+    end_of_answer = tokenizer.convert_tokens_to_ids("<ctrl100>")
+    if isinstance(end_of_answer, int) and end_of_answer not in (tokenizer.unk_token_id, None):
+        stop_ids.append(end_of_answer)
+
     for start in range(0, len(prompts), batch_size):
         batch = list(prompts[start : start + batch_size])
         inputs = tokenizer(batch, return_tensors="pt", padding=True).to(model.device)
         with torch.inference_mode():
-            output = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False)
+            output = model.generate(
+                **inputs, max_new_tokens=max_new_tokens, do_sample=False, eos_token_id=stop_ids
+            )
         new_tokens = output[:, inputs["input_ids"].shape[1] :]
         texts = tokenizer.batch_decode(new_tokens, skip_special_tokens=True)
         yield [clean_answer(text) for text in texts]

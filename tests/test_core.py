@@ -54,7 +54,13 @@ def test_prompt_rejects_empty_cell():
 
 @pytest.mark.parametrize(
     "raw, cleaned",
-    [(" T cell.\nextra text", "T cell"), ("macrophage", "macrophage"), ("", "")],
+    [
+        (" T cell.\nextra text", "T cell"),
+        ("macrophage", "macrophage"),
+        ("", ""),
+        ("endothelial cell of vascular tree.<ctrl100>", "endothelial cell of vascular tree"),
+        ("B cell.<ctrl100>\nmore", "B cell"),
+    ],
 )
 def test_clean_answer(raw, cleaned):
     assert clean_answer(raw) == cleaned
@@ -76,12 +82,24 @@ def test_clean_answer(raw, cleaned):
         ("malignant cell", labels.EPITHELIAL),
         ("cholangiocyte", labels.EPITHELIAL),
         ("hepatocyte", labels.EPITHELIAL),
+        ("enterocyte", labels.EPITHELIAL),
+        ("basal cell", labels.EPITHELIAL),
+        ("progenitor cell", labels.EPITHELIAL),
+        ("mononuclear phagocyte", labels.MYELOID),
+        ("mural cell", labels.STROMAL),
+        ("stem cell", labels.OTHER),
         ("erythrocyte", labels.OTHER),
         ("", labels.OTHER),
     ],
 )
 def test_coarse_from_prediction(answer, expected):
     assert labels.coarse_from_prediction(answer) == expected
+
+
+def test_strict_scoring_does_not_credit_answers_without_a_lineage():
+    assert labels.coarse_from_prediction("progenitor cell", strict=True) == labels.OTHER
+    assert labels.coarse_from_prediction("Progenitor cell ", strict=True) == labels.OTHER
+    assert labels.coarse_from_prediction("hepatocyte", strict=True) == labels.EPITHELIAL
 
 
 def test_every_dataset_label_maps_to_a_coarse_class():

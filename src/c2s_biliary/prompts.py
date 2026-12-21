@@ -8,6 +8,7 @@ not reword this.
 
 from __future__ import annotations
 
+import re
 from typing import Sequence
 
 ANSWER_PREFIX = "The cell type corresponding to these genes is:"
@@ -26,7 +27,12 @@ def cell_type_prompt(genes: Sequence[str], organism: str = "Homo sapiens") -> st
 
 
 def clean_answer(text: str) -> str:
-    """Keep the first line of the generated text, without the final period."""
+    """Keep the first line of the generated text, without the final period.
+
+    The model ends its answer with a control token that decodes to text such
+    as "<ctrl100>"; that marker and anything after it are dropped.
+    """
+    text = re.split(r"<ctrl\d+>", text, maxsplit=1)[0]
     lines = text.strip().splitlines()
     first = lines[0] if lines else ""
     return first.strip().rstrip(".").strip()
