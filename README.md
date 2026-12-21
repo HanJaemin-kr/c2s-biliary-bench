@@ -6,6 +6,17 @@
 
 > **연구용입니다.** 이 저장소의 코드와 결과는 진단이나 치료 결정에 쓸 수 없습니다.
 
+## 공개 데이터와 기여 / Public data and contributions
+
+담도암·담낭암 공개 단일세포 데이터를 찾고, 원본 라벨과 분석 사례를 확인하고, 빠진 정보나 재현 결과를 보탤 수 있습니다.
+
+Find public biliary tract cancer datasets, review source annotations, and contribute corrections or reproducible results.
+
+- [공개 데이터 목록 / Public dataset catalog](catalog/README.md)
+- [분석 예제 / Reproducible analysis example](docs/results/2b_all/README.md)
+- [데이터·라벨 제보 / Suggest a dataset or correction](https://github.com/HanJaemin-kr/c2s-biliary-bench/issues/new?template=dataset.yml)
+- [기여 방법 / Contributing](CONTRIBUTING.md)
+
 ## 왜 하나요
 
 C2S-Scale은 CellxGene과 Human Cell Atlas의 세포 5,700만여 개로 학습한 모델입니다. 담도암은 드문 암이라 이런 모델이 담도암 세포에서도 잘 맞는지는 따로 정리된 자료가 없습니다. 이 프로젝트는 그 질문에 누구나 다시 돌려 볼 수 있는 숫자로 답하는 것이 목표입니다.
@@ -38,7 +49,7 @@ C2S-Scale은 CellxGene과 Human Cell Atlas의 세포 5,700만여 개로 학습�
 - 모델은 9,752개 답 가운데 한 번도 "malignant"나 "cancer"라고 답하지 않았습니다. 이 프롬프트로는 종양세포와 정상 세포를 가를 수 없습니다.
 - 그래서 느슨한 점수(0.951)만 보면 두 암이 같아 보이지만, 엄격하게 채점하면 담도암이 0.766으로 간세포암 0.921보다 많이 낮습니다.
 
-**주의.** 한 번의 실행, 한 데이터셋, 한 가지 프롬프트의 결과입니다. 채점 규칙은 첫 실행의 답을 보고 고쳤으므로 느슨한 점수는 낙관적일 수 있습니다. 세포별 답과 집계표는 [docs/results/2b_all](docs/results/2b_all)에 있습니다.
+**주의.** 한 번의 실행, 한 데이터셋, 한 가지 프롬프트의 결과입니다. 채점 규칙은 첫 실행의 답을 보고 고쳤으므로 느슨한 점수는 낙관적일 수 있습니다. [2B 결과 페이지](docs/results/2b_all/README.md)에서 보고된 집계와 재실행 명령을 볼 수 있습니다. 기존 실행의 세포별 답변 파일은 저장소에서 확인할 수 없습니다.
 
 ## 데이터
 
@@ -93,7 +104,7 @@ python scripts/02_predict.py
 # 27B 모델을 4비트로, 담도암과 간세포암의 모든 세포
 python scripts/02_predict.py --model vandijklab/C2S-Scale-Gemma-2-27B --quantization 4bit --cancer-type all --max-cells-per-type 0 --out results/predictions_27b.csv
 
-python scripts/03_evaluate.py
+python scripts/03_evaluate.py --predictions results/predictions_27b.csv
 ```
 
 Linux에서는 `bash scripts/run_quick.sh` 한 줄로 받기·실행·채점을 이어서 합니다. 이 스크립트는 모델 파일을 공용 캐시가 아니라 프로젝트 안 `data/hf`에 받습니다.
@@ -120,7 +131,7 @@ Linux에서는 `bash scripts/run_quick.sh` 한 줄로 받기·실행·채점을 
 - [ ] 27B(4비트) 결과와 비교. 담도암 종양세포를 "cholangiocyte"로 더 잘 알아보는지 확인
 - [ ] 세포 문장 길이(100 / 200 / 500 / 1000개)에 따른 정확도 변화
 - [ ] 다른 담도암 데이터셋 추가 (예: GSE138709)
-- [ ] 담낭암 추가. 후보는 [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425) (담도계암 환자 5명 중 담낭암 2명, 면역세포 위주). GEO에 세포별 라벨이 없어서 마커 유전자로 정답을 직접 만들어야 함
+- [ ] 담낭암 추가. 후보는 [GSE201425](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE201425) (담도계암 환자 5명 중 담낭암 2명, 면역세포 위주). 세포별 라벨 파일의 위치와 출처를 먼저 확인해야 함
 - [ ] 담도암 데이터로 LoRA 미세조정 후 다시 측정
 
 ## 라이선스와 출처
