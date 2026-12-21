@@ -14,23 +14,11 @@ import anndata as ad
 import pandas as pd
 
 from c2s_biliary import model as c2s_model
-from c2s_biliary.labels import GSE125449_TO_COARSE
 from c2s_biliary.prompts import cell_type_prompt
+from c2s_biliary.select import select_cells
 from c2s_biliary.sentences import cell_sentences
 
 COLUMNS = ["cell_id", "sample", "cancer_type", "cell_type", "n_genes_used", "answer"]
-
-
-def select_cells(obs: pd.DataFrame, cancer_type: str, max_per_type: int, seed: int) -> pd.DataFrame:
-    """Keep labelled cells of one cancer type, at most max_per_type per label."""
-    obs = obs[obs["cell_type"].isin(GSE125449_TO_COARSE)]
-    if cancer_type != "all":
-        obs = obs[obs["cancer_type"] == cancer_type]
-    if max_per_type > 0:
-        obs = obs.groupby("cell_type", observed=True, group_keys=False).apply(
-            lambda group: group.sample(n=min(len(group), max_per_type), random_state=seed)
-        )
-    return obs.sort_index()
 
 
 def main() -> None:

@@ -7,6 +7,7 @@ from scipy import io, sparse
 
 from c2s_biliary import geo, labels, metrics
 from c2s_biliary.prompts import ANSWER_PREFIX, cell_type_prompt, clean_answer
+from c2s_biliary.select import select_cells
 from c2s_biliary.sentences import cell_sentences
 
 GENES = ["A", "B", "C", "D"]
@@ -147,3 +148,32 @@ def test_geo_load_rejects_unknown_sample(tmp_path):
     _write_fake_set(tmp_path, "Set1", "not_a_real_sample")
     with pytest.raises(ValueError, match="known cancer type"):
         geo.load_set(tmp_path, "Set1")
+
+
+def _obs():
+    rows = []
+    for cancer in ("iCCA", "HCC"):
+        for cell_type, count in (("T cell", 5), ("CAF", 2), ("unclassified", 3)):
+            for i in range(count):
+                rows.append({"cancer_type": cancer, "cell_type": cell_type, "sample": "s"})
+    table = pd.DataFrame(rows)
+    table.index = [f"cell{i:02d}" for i in range(len(table))]
+    table["cell_type"] = table["cell_type"].astype("category")  # as read from .h5ad
+    return table
+
+
+def test_select_cells_caps_each_type_and_keeps_all_columns():
+    picked = select_cells(_obs(), cancer_type="iCCA", max_per_type=3, seed=0)
+    assert list(picked.columns) == ["cancer_type", "cell_type", "sample"]
+    assert picked["cell_type"].value_counts().to_dict().get("T cell") == 3
+    assert (picked["cell_type"] == "CAF").sum() == 2
+    assert "unclassified" not in set(picked["cell_type"])
+    assert set(picked["cancer_type"]) == {"iCCA"}
+    assert picked.loc[picked.index[0], "cell_type"] in ("T cell", "CAF")
+
+
+def test_select_cells_is_repeatable_and_zero_keeps_everything():
+    first = select_cells(_obs(), max_per_type=3, seed=1)
+    again = select_cells(_obs(), max_per_type=3, seed=1)
+    assert list(first.index) == list(again.index)
+    assert len(select_cells(_obs(), cancer_type="all", max_per_type=0)) == 14
